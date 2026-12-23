@@ -1,0 +1,111 @@
+{
+  "profile": "linux-clean-install",
+  "registration": {
+    "adapter_id": "tl-dashboard",
+    "adapter_sha256": "9a8bcad7b19475322bc44eaf516fd62a81266643c854623eee1d9bde9d7ed64c",
+    "adapter_version": "0.1.0",
+    "declared_capabilities": [
+      {
+        "action": "read",
+        "capability_id": "dashboard.ingest",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "stdin:fixture-csv",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "dashboard.evaluate",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "workspace:aggregate",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "dashboard.view",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "workspace:view",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "dashboard.export",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "stdout:report",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "dashboard.alert",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "workspace:local-sink",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "read",
+        "capability_id": "dashboard.serve",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "loopback:dashboard",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "read",
+        "capability_id": "dashboard.report",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "workspace:aggregate",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "read",
+        "capability_id": "dashboard.alerts",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/dashboard.md",
+        "max_bytes": 32768,
+        "output_schema_ref": "contracts/dashboard.md",
+        "resource_selector": "workspace:local-sink",
+        "timeout_ms": 30000
+      }
+    ],
+    "host_profile": "linux-local-fixture-dashboard",
+    "owner": "Thirsty's Projects LLC",
+    "schema": "HAP-1"
+  },
+  "schema_validation": "PASS",
+  "unapproved_source_receipt": {
+    "action": "read",
+    "adapter_id": "tl-dashboard",
+    "adapter_sha256": "9a8bcad7b19475322bc44eaf516fd62a81266643c854623eee1d9bde9d7ed64c",
+    "audit_ref": null,
+    "authority_ref": "explicit-local-effect",
+    "canonical_resource": "stdin:fixture-csv",
+    "capability_id": "dashboard.ingest",
+    "decided_at_utc": "2026-12-23T01:34:40.784520+00:00",
+    "effect_state": "NOT_EXECUTED",
+    "input_sha256": "fd1ece4d9eee51977b546b6df75964d3bc7fd4e5509898d085d61500cb9c30a0",
+    "policy_sha256": "b993a66ff88256f644794c009f05778631e3dc235235c88b63a991d5f4fe4c75",
+    "reason_code": "source_not_approved",
+    "request_id": "4ba092604b96421faa5e9cf1674307ea",
+    "schema": "HAP-1",
+    "verdict": "DENY"
+  }
+}

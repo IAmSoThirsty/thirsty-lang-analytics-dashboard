@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/view.css">
+  <script src="/view.js" defer></script>
+  <title>Fixture Analytics Dashboard</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">LOCAL ANALYTICS</p><h1 id="dashboard-title">Fixture Sales</h1></div>
+      <p id="status" role="status">Checking the local dashboard…</p>
+    </header>
+    <section class="totals" aria-label="Key performance indicators">
+      <article><h2>Orders</h2><output id="orders">—</output></article>
+      <article><h2>Units</h2><output id="units">—</output></article>
+      <article><h2>Revenue</h2><output id="revenue">—</output></article>
+    </section>
+    <section class="graph">
+      <div class="graph-head">
+        <h2>Explore the current view</h2>
+        <label for="chart-mode">Chart</label>
+        <select id="chart-mode">
+          <option value="line">Daily line</option>
+          <option value="bar">Category bars</option>
+          <option value="pie">Category pie</option>
+          <option value="scatter">Day scatter: units vs revenue</option>
+        </select>
+      </div>
+      <p id="dimensions">Waiting for the first approved dataset.</p>
+      <svg id="chart" role="img" aria-labelledby="chart-description" viewBox="0 0 700 280">
+        <title id="chart-description">No data yet.</title>
+      </svg>
+      <h3 class="table-title">Daily values</h3>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">Day</th><th scope="col">Orders</th><th scope="col">Units</th><th scope="col">Revenue</th></tr></thead><tbody id="daily"></tbody></table>
+      </div>
+    </section>
+    <footer>Data comes from approved local fixtures. No external services or tracking.</footer>
+  </main>
+</body>
+</html>

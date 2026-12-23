@@ -1,0 +1,80 @@
+module analytics: governed
+import "thirst::json" as json
+import "thirst::collections" as c
+import "thirst::text" as text
+
+glass answer(op) { return {"action":op,"reason":"approved"} }
+glass refuse(reason) { return {"action":"deny","reason":reason} }
+glass blank() { return {"orders":0,"units":0,"revenue_cents":0} }
+glass add(bucket,row) {
+    return {"orders":bucket.orders+1,"units":bucket.units+row.units,
+            "revenue_cents":bucket.revenue_cents+row.units*row.unit_cents}
+}
+glass add_group(groups,key,row) {
+    thirsty (c.has(groups,key)) { return c.with_item(groups,key,add(groups[key],row)) }
+    return c.with_item(groups,key,add(blank(),row))
+}
+glass category(value) { return value=="books" or value=="coffee" or value=="tools" }
+glass row_ok(row) {
+    thirsty (c.kind(row)!="dict" or length(c.keys(row))!=4) { return false }
+    thirsty (not c.has(row,"day") or not c.has(row,"category") or not c.has(row,"units") or not c.has(row,"unit_cents")) { return false }
+    return c.kind(row.day)=="string" and length(row.day)==10 and category(row.category)
+        and c.kind(row.units)=="int" and row.units>=1 and row.units<=1000
+        and c.kind(row.unit_cents)=="int" and row.unit_cents>=0 and row.unit_cents<=10000000
+}
+glass evaluate(rows) {
+    thirsty (c.kind(rows)!="list" or length(rows)<1 or length(rows)>100) { return refuse("invalid_dataset") }
+    drink mut total=blank()
+    drink mut days={}
+    drink mut categories={}
+    drink mut segments={}
+    for row in rows {
+        thirsty (not row_ok(row)) { return refuse("invalid_event") }
+        total=add(total,row)
+        days=add_group(days,row.day,row)
+        categories=add_group(categories,row.category,row)
+        drink mut by_day={}
+        thirsty (c.has(segments,row.category)) { by_day=segments[row.category] }
+        segments=c.with_item(segments,row.category,add_group(by_day,row.day,row))
+    }
+    thirsty (length(c.keys(days))>31) { return refuse("day_limit") }
+    return {"action":"evaluate","reason":"approved","report":{"schema":"TL-DASH-AGG-1","total":total,
+            "days":days,"categories":categories,"segments":segments}}
+}
+glass decide(req) {
+    thirsty (req.op=="ingest") {
+        thirsty (req.approved and req.source=="fixture-csv") { return answer(req.op) }
+        return refuse("source_not_approved")
+    }
+    thirsty (req.op=="evaluate") {
+        thirsty (not req.approved or req.source!="fixture-csv" or not req.valid_calendar) {
+            return refuse("source_not_approved")
+        }
+        return evaluate(req.rows)
+    }
+    thirsty (req.op=="view") {
+        thirsty (not req.approved) { return refuse("view_not_approved") }
+        thirsty (c.kind(req.title)!="string" or not req.safe_title) { return refuse("invalid_view") }
+        drink title=text.trim(req.title)
+        thirsty (length(title)<1 or length(title)>60) { return refuse("invalid_view") }
+        thirsty (req.metric!="revenue_cents" and req.metric!="units" and req.metric!="orders") { return refuse("invalid_metric") }
+        thirsty (req.category!="all" and not category(req.category)) { return refuse("invalid_category") }
+        return {"action":"view","reason":"approved","title":title}
+    }
+    thirsty (req.op=="export") {
+        thirsty (req.approved and (req.format=="pdf" or req.format=="xlsx")) { return answer(req.op) }
+        return refuse("export_not_approved")
+    }
+    thirsty (req.op=="alert") {
+        thirsty (not req.approved or req.destination!="local-sink") { return refuse("alert_not_approved") }
+        thirsty (c.kind(req.threshold)!="int" or req.threshold<0 or req.threshold>1000000000000) {
+            return refuse("invalid_threshold")
+        }
+        return {"action":"alert","reason":"approved","fire":req.total>=req.threshold}
+    }
+    thirsty (req.op=="serve" or req.op=="report" or req.op=="alerts") { return answer(req.op) }
+    return refuse("unknown_operation")
+}
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))

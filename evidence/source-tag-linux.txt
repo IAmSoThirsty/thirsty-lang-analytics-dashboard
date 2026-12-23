@@ -1,0 +1,40 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16
+Candidate: tl-analytics-dashboard 0.1.0
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Tagged release commit: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Corpus freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.DASH.NATIVE-METRICS-AND-VALIDATED-INPUT
+PASS PROD.DASH.PRIVACY-DENIAL-AND-ATOMIC-SNAPSHOT
+PASS PROD.DASH.PERSISTED-VIEW-AND-ACTUAL-FORMATS
+PASS PROD.DASH.REAL-LOOPBACK-AND-FAILURE-STATE
+PASS PROD.DASH.LOCAL-ALERT-DEDUPLICATION
+PASS PROD.DASH.CAPABILITY-REGISTRATION
+6/6 passed
+
+Selected frozen TL0925-C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Verified file SHA-256:
+88411d35c273f3cfd525fa5f7ef63452523c35894ab190acc165c114fbd10933  fixtures/later.csv
+832e94c7a8e12707d621677325cf76358c32173ef7f37e0c84dee0c7d9e855ff  fixtures/sales.csv
+2cf7e012e9eea24f31273c93d6707c4f909c9b378f2493bc2faca7803834dbb2  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_dashboard/__init__.py
+b993a66ff88256f644794c009f05778631e3dc235235c88b63a991d5f4fe4c75  src/tl_dashboard/analytics.tarl
+bcc0ba5ccbc5cf52c570128495adfdeade0430115558c236396b1c4d51abf84d  src/tl_dashboard/analytics.thirsty
+5b84d3322c07910f6f5128e72ca11a06881fa63ef1501ea052ce6513d953cc26  src/tl_dashboard/cli.py
+9a8bcad7b19475322bc44eaf516fd62a81266643c854623eee1d9bde9d7ed64c  src/tl_dashboard/core.py
+114aa8e58ffca77dff7c864002885bbbf96a07e03acb0c600162079fc6761562  src/tl_dashboard/exports.py
+2c530c8ffb5aa42d1fae8574ce6c28769ae489ca99ebafbb8874059ea8fea905  src/tl_dashboard/static/index.html
+b7362b62d62b7568ebe953bb1e672e019789902efebfee82ceff3bdf79aa9368  src/tl_dashboard/static/view.css
+7200337cbcdfc91fe62dcbd67a1770a0c85ed09d63f6203035f3fa9c684896ab  src/tl_dashboard/static/view.js
+2516cdf3f0b6e1e8525b390605a657b6ff14824df9cef0b444ae22794a4f1ffa  src/tl_dashboard/web.py
+9a5c36bc4cdf4c8df1f7ed51b184d661c568534fb9d1f53058e105cbafe56966  tests/smoke_browser.py
+4162545f1a42ff70a2460839a17417ac9cc6a1fbee34d8e0819f581adf4f7b15  tests/verify.py
+
+Local fixture CSV, SQLite read model, loopback HTTP and actual PDF/XLSX. No external service integration claim.

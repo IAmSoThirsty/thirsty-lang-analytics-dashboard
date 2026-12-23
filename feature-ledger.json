@@ -1,0 +1,527 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Native KPIs and input contract",
+    "contract": "Native Thirsty-Lang validation and exact integer-cent counts and totals for a local fixture.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.NATIVE-METRICS-AND-VALIDATED-INPUT",
+        "expected": "Expected KPIs equal the fixture; a negative amount is refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Privacy and atomic snapshots",
+    "contract": "Only aggregate fields persist; a denied source is not read and a failed audit insert rolls back.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.PRIVACY-DENIAL-AND-ATOMIC-SNAPSHOT",
+        "expected": "Extra identifying columns and invalid origins are denied; prior revision is retained after audit failure.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Persisted user view and PDF/Excel exports",
+    "contract": "A configurable title, metric and category select a private persisted view; PDF and XLSX reflect its filtered totals.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.PERSISTED-VIEW-AND-ACTUAL-FORMATS",
+        "expected": "Parsed PDF and spreadsheet match the selected report; denied export does not produce bytes.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Live local HTTP and offline transitions",
+    "contract": "Loopback serves current aggregate revision; invalid Host/Origin refused and a transient storage error yields 503.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.REAL-LOOPBACK-AND-FAILURE-STATE",
+        "expected": "Actual server offers an empty state, two data revisions, a 503 and recovery.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Local-only alert sink",
+    "contract": "Native policy rejects unapproved deliveries and evaluates a cents threshold against one view.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.LOCAL-ALERT-DEDUPLICATION",
+        "expected": "Denied and below-threshold alerts do not write; an allowed duplicate does not create a second row.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Host adapter registration",
+    "contract": "Shared HAP-1 registration identifies the local capabilities and denial receipts.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.CAPABILITY-REGISTRATION",
+        "expected": "Installed entry point returns an exact capability list and selected resource.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Interactive browser charts",
+    "contract": "SVG line, bar, pie and scatter charts; real browser visual state, controls and stale/recovery behavior.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/smoke_browser.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.BROWSER-RENDER",
+        "expected": "Actual browser updates a displayed KPI, changes chart types and reconnects after temporary failure.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-installed-chromium",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/browser-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/browser-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "External SQL/HTTP/WebSocket ingestion",
+    "contract": "Only CSV ingestion and the local SQLite read model are included. Integration with independent databases, web APIs, and WebSockets is not implemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.EXTERNAL-INGESTION",
+        "expected": "Verify independently approved local endpoints with scoped credentials and permission failure cases.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "external-connectors",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Cascade/await runtime and streaming",
+    "contract": "Polling current local snapshots is implemented separately; native cascade/await ingestion and external streaming are not claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.GOVERNED-STREAMING",
+        "expected": "Stream multiple verified adapters with timing and backpressure evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "native-streaming",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-ANALYTICSDAB334B-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-analytics-dashboard",
+    "owner": "Thirsty",
+    "title": "Custom formulas and multi-view editing",
+    "contract": "Built-in governed KPI choices and one persisted view work; arbitrary formulas and multiple saved dashboards remain unimplemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2ae75529906d527852e1febdbfdd159d1c50ca4f",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DASH.CUSTOM-FORMULAS",
+        "expected": "Implement restricted custom metrics and separately persisted named views with consistent export evidence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "extended-editor",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

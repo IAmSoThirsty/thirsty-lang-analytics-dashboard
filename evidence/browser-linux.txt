@@ -1,0 +1,3 @@
+Chromium version: 156.0.8078.129
+PASS initial empty UI, live revisions, native KPI text, SVG line/bar/pie/scatter selection.
+PASS transient DB failure marks the last good display stale, then recovers.
